@@ -27,7 +27,7 @@
 - [#14 문서 최신화·불필요 자료 제거](https://github.com/river11456/mundok/issues/14)는 완료됐다.
 - 작업 절차는 [PROCESS.md](PROCESS.md). [#2](https://github.com/river11456/mundok/issues/2)에서 PR 필수 검사·버전 검사·출시 기록 연결을 적용했다.
 - 주요 문서 정비 범위와 완료 근거는 [#3](https://github.com/river11456/mundok/issues/3). 현재 기능은 [SPEC.md](SPEC.md), UI 기준은 [DESIGN.md](DESIGN.md), 서비스화 단계는 [ROADMAP.md](ROADMAP.md)에서 확인한다.
-- 폴더 데이터는 임의 깊이를 표현하지만 **생성 UI에는 2단계 제한이 남아 있다**. 합의된 중첩 목표를 구현하는 작업은 [#4](https://github.com/river11456/mundok/issues/4)다.
+- [#4](https://github.com/river11456/mundok/issues/4)에서 폴더 생성 2단계 제한을 없앴다(5.3.0). 저장 모델과 생성 UI 모두 임의 깊이이며, 손상된 경로(없는 부모·사이클)에서만 생성을 막는다. 회귀는 `test/collections.test.ts`에서 3·5·6단계 생성, 깊은 폴더 삭제, 백업 정규화로 검사한다.
 - 카탈로그는 5.2.0 기준 85문헌이다(맹자 #41·#43 추가 반영). 사용자 결정으로 콘텐츠 보강 #6은 할 일에서 제외했다. 앱의 목적은 직접 해석 작성과 복습이며, 후속 작업은 작성·수정 편의, 복습 흐름, 사용자 데이터 보존을 기준으로 판단한다. 새 기능 후보는 로드맵의 이슈 링크로 확인한다.
 - 구 문헌 8개 정적 import는 마이그레이션·구 백업 가져오기·오프라인 스타터가 사용하는 카탈로그 정본이다. 제거할 미완료 작업으로 간주하지 않는다.
 

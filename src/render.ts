@@ -359,9 +359,9 @@ function libraryAddMenuHtml(canCreateFolder: boolean): string {
          <span class="library-add-option-icon" aria-hidden="true">+</span>
          <span><b>새 폴더</b><small>현재 위치에 폴더 만들기</small></span>
        </button>`
-    : `<button class="library-add-option" role="menuitem" disabled aria-disabled="true" title="현재 UI에서는 2단계까지만 새 폴더를 만들 수 있습니다.">
+    : `<button class="library-add-option" role="menuitem" disabled aria-disabled="true" title="현재 폴더 위치를 확인할 수 없습니다.">
          <span class="library-add-option-icon" aria-hidden="true">+</span>
-         <span><b>새 폴더</b><small>2단계까지 만들 수 있습니다</small></span>
+         <span><b>새 폴더</b><small>현재 위치에는 만들 수 없습니다</small></span>
        </button>`;
   return `
     <div class="library-add">

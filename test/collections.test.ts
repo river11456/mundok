@@ -63,13 +63,40 @@ test('createShelf — parentId로 임의 깊이 폴더를 만들 수 있다', ()
   assert.equal(shelfDepth(three, c), 3);
 });
 
-test('canCreateChildFolder — 저장은 임의 깊이지만 첫 UI 생성은 2단계에서 막는다', () => {
-  const shelves = [sh('g1', '상위', []), sh('g2', '하위', [], 'g1'), sh('g3', '가져온 깊은 폴더', [], 'g2')];
-  assert.equal(canCreateChildFolder(shelves, null), true);
-  assert.equal(canCreateChildFolder(shelves, 'g1'), true);
-  assert.equal(canCreateChildFolder(shelves, 'g2'), false);
-  assert.equal(canCreateChildFolder(shelves, 'g3'), false);
-  assert.equal(shelfDepth(shelves, 'g3'), 3); // 기존/가져온 깊은 트리는 그대로 탐색 가능
+test('canCreateChildFolder — 깊이 제한 없이 3·5단계 아래에도 폴더를 만든다 (#4)', () => {
+  let shelves: ShelfJSON[] = [];
+  let parent: string | null = null;
+  const ids: string[] = [];
+  for (let depth = 1; depth <= 6; depth++) {
+    assert.equal(canCreateChildFolder(shelves, parent), true, `depth ${depth - 1}`);
+    const made = createShelf(shelves, `폴더${depth}`, parent);
+    shelves = made.shelves;
+    parent = made.id;
+    ids.push(made.id);
+  }
+  assert.equal(shelfDepth(shelves, ids[2]), 3);
+  assert.equal(shelfDepth(shelves, ids[4]), 5);
+  assert.deepEqual(shelfPath(shelves, ids[5]).map(s => s.id), ids);
+  assert.equal(canCreateChildFolder(shelves, ids[5]), true);
+});
+
+test('canCreateChildFolder — 없는 부모나 사이클이 있는 손상 경로에서는 막는다', () => {
+  assert.equal(canCreateChildFolder([sh('g1', '상위', [])], 'missing'), false);
+  const orphan = [sh('g2', '고아', [], 'gone')];
+  assert.equal(canCreateChildFolder(orphan, 'g2'), false);
+  const cycle = [sh('a', 'A', [], 'b'), sh('b', 'B', [], 'a')];
+  assert.equal(canCreateChildFolder(cycle, 'a'), false);
+});
+
+test('deleteShelf — 5단계 폴더를 지워도 문헌과 하위 폴더는 부모로 올라간다', () => {
+  const shelves = [
+    sh('d1', '1', []), sh('d2', '2', [], 'd1'), sh('d3', '3', [], 'd2'),
+    sh('d4', '4', ['doc-a'], 'd3'), sh('d5', '5', ['doc-b'], 'd4'),
+  ];
+  const after = deleteShelf(shelves, 'd4');
+  assert.deepEqual(after.find(s => s.id === 'd3')?.docIds, ['doc-a']);
+  assert.equal(after.find(s => s.id === 'd5')?.parentId, 'd3');
+  assert.equal(shelfDepth(after, 'd5'), 4);
 });
 
 test('renameShelf — 이름만 바뀐다', () => {
@@ -176,4 +203,14 @@ test('normalizeShelves — 중복 문헌·없는 부모·사이클을 보수적�
     { id: 'g3', name: '다', docIds: [], parentId: 'g2' },
   ]);
   assert.deepEqual(out, [sh('g1', '가', ['갑', '을']), sh('g2', '나', []), sh('g3', '다', [])]);
+});
+
+test('normalizeShelves — 백업·재접속에서 5단계 경로를 그대로 유지한다 (#4)', () => {
+  const deep = [
+    sh('n1', '1', []), sh('n2', '2', [], 'n1'), sh('n3', '3', [], 'n2'),
+    sh('n4', '4', [], 'n3'), sh('n5', '5', ['doc'], 'n4'),
+  ];
+  const restored = normalizeShelves(JSON.parse(JSON.stringify(deep)));
+  assert.deepEqual(shelfPath(restored, 'n5').map(s => s.id), ['n1', 'n2', 'n3', 'n4', 'n5']);
+  assert.equal(shelfOf(restored, 'doc')?.id, 'n5');
 });

@@ -130,7 +130,7 @@ function renderPickerList(): void {
     shelves.map(s => row(s.id, ['라이브러리', ...shelfPath(shelves, s.id).map(x => x.name)].join(' / '), s.docIds.length)).join('') +
     (canCreateHere
       ? `<button id="sp-new" class="sp-row sp-new">＋ 현재 위치에 새 폴더로 이동</button>`
-      : `<button class="sp-row sp-new disabled" disabled title="현재 UI에서는 2단계까지만 새 폴더를 만들 수 있습니다.">새 폴더 생성 제한 · 라이브러리나 상위 폴더에서 만들어 주세요</button>`);
+      : `<button class="sp-row sp-new disabled" disabled title="현재 폴더 위치를 확인할 수 없습니다.">현재 위치에는 새 폴더를 만들 수 없습니다 · 라이브러리나 상위 폴더에서 만들어 주세요</button>`);
 }
 
 function ensurePickOverlay(): HTMLElement {
