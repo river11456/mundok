@@ -67,9 +67,11 @@ export function shelfDepth(shelves: ShelfJSON[], id: string | null): number {
   return depth;
 }
 
-/** 첫 폴더 UI 정책: 루트 아래 maxDepth 단계까지만 새 폴더를 만든다. 저장 모델 자체 깊이는 제한하지 않는다. */
-export function canCreateChildFolder(shelves: ShelfJSON[], parentId: string | null, maxDepth = 2): boolean {
-  return shelfDepth(shelves, parentId) < maxDepth;
+/** 새 폴더는 깊이 제한 없이 만들 수 있다. 부모가 사라졌거나 경로에 사이클이 있는 손상된 위치에서만 막는다 (#4). */
+export function canCreateChildFolder(shelves: ShelfJSON[], parentId: string | null): boolean {
+  if (parentId === null) return true;
+  if (!shelfById(shelves, parentId)) return false;
+  return shelfPath(shelves, parentId)[0]?.parentId == null;
 }
 
 export function shelfPath(shelves: ShelfJSON[], id: string | null): ShelfJSON[] {
