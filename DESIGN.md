@@ -1,6 +1,6 @@
 # Design
 
-> UI·상호작용 기준 문서다. **2026-11-03, 4.0.0 출시 준비 코드**의 문장 블록·현토 통합을 반영했으며 배포 완료를 뜻하지 않는다. 현행 기능·데이터 계약은 [SPEC.md](SPEC.md), 작업 상태는 [GitHub Issues](https://github.com/river11456/mundok/issues), 검증·변경 절차는 [PROCESS.md](PROCESS.md)를 따른다.
+> UI·상호작용 기준 문서다. **2026-12-10, 앱 5.2.0 운영 배포본** 기준이다. 4.0.0의 문장 블록·현토 통합과 4.1~4.3의 문헌 드래그 정리를 반영했다. 현행 기능·데이터 계약은 [SPEC.md](SPEC.md), 작업 상태는 [GitHub Issues](https://github.com/river11456/mundok/issues), 검증·변경 절차는 [PROCESS.md](PROCESS.md)를 따른다.
 > 아래 원칙과 접근성·반응형·오류 상태 요구는 구현·리뷰 기준이며, 모든 대상 기기의 검증 완료 선언이 아니다. 실제 기기·PWA·복원 근거는 [#5](https://github.com/river11456/mundok/issues/5)에서 확보한다.
 
 ## Current implementation and follow-up
